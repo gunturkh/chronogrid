@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clock Pattern Debug</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: monospace; padding: 20px; }
+        .grid { display: inline-block; margin: 20px; }
+        .row { display: flex; }
+        .clock-cell {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #333;
+            position: relative;
+            background: #e0e0e0;
+            border-radius: 50%;
+        }
+        .hand {
+            position: absolute;
+            background: #333;
+            width: 4px;
+            height: 20px;
+            bottom: 50%;
+            left: 50%;
+            margin-left: -2px;
+            transform-origin: bottom center;
+        }
+        h2 { color: #4a9eff; }
+    </style>
+</head>
+<body>
+    <h1>Clock Digit Patterns - Debug View</h1>
+    <p>Testing digit "1" pattern:</p>
+    <div class="grid" id="digit1"></div>
+
+    <p>Testing digit "5" pattern:</p>
+    <div class="grid" id="digit5"></div>
+
+    <p>Testing digit "0" pattern:</p>
+    <div class="grid" id="digit0"></div>
+
+    <p>Testing digit "2" pattern:</p>
+    <div class="grid" id="digit2"></div>
+
+    <script>
+        // Simple patterns for testing
+        const patterns = {
+            0: [
+                [[135, 135], [90, 270], [225, 225]],
+                [[90, 90], [0, 0], [270, 270]],
+                [[90, 90], [0, 0], [270, 270]],
+                [[90, 90], [0, 0], [270, 270]],
+                [[45, 45], [90, 270], [315, 315]],
+            ],
+            1: [
+                [[0, 0], [135, 135], [180, 180]],
+                [[0, 0], [90, 270], [180, 180]],
+                [[0, 0], [90, 270], [180, 180]],
+                [[0, 0], [90, 270], [180, 180]],
+                [[0, 0], [45, 45], [180, 180]],
+            ],
+            2: [
+                [[135, 135], [90, 270], [225, 225]],
+                [[0, 0], [0, 0], [270, 270]],
+                [[135, 135], [90, 270], [225, 225]],
+                [[90, 90], [0, 0], [0, 0]],
+                [[45, 45], [90, 270], [315, 315]],
+            ],
+            5: [
+                [[135, 135], [90, 270], [225, 225]],
+                [[90, 90], [0, 0], [0, 0]],
+                [[45, 45], [90, 270], [225, 225]],
+                [[0, 0], [0, 0], [270, 270]],
+                [[45, 45], [90, 270], [315, 315]],
+            ],
+        };
+
+        function drawDigit(containerId, pattern) {
+            const container = document.getElementById(containerId);
+            pattern.forEach(row => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'row';
+                row.forEach(([hourAngle, minuteAngle]) => {
+                    const cell = document.createElement('div');
+                    cell.className = 'clock-cell';
+
+                    // Hour hand
+                    const hourHand = document.createElement('div');
+                    hourHand.className = 'hand';
+                    hourHand.style.transform = `rotate(${hourAngle}deg)`;
+                    cell.appendChild(hourHand);
+
+                    // Minute hand
+                    const minuteHand = document.createElement('div');
+                    minuteHand.className = 'hand';
+                    minuteHand.style.transform = `rotate(${minuteAngle}deg)`;
+                    minuteHand.style.background = '#666';
+                    cell.appendChild(minuteHand);
+
+                    rowDiv.appendChild(cell);
+                });
+                container.appendChild(rowDiv);
+            });
+        }
+
+        drawDigit('digit1', patterns[1]);
+        drawDigit('digit5', patterns[5]);
+        drawDigit('digit0', patterns[0]);
+        drawDigit('digit2', patterns[2]);
+    </script>
+</body>
+</html>

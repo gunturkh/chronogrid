@@ -1,0 +1,47 @@
+.time-display-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.time-display-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.05) 100%);
+  border-radius: 12px;
+}
+
+.grid-row {
+  display: flex;
+  gap: 2px;
+}
+
+/* Mobile portrait - smaller clocks, tighter spacing */
+@media (max-width: 768px) and (orientation: portrait) {
+  .time-display-grid {
+    padding: 5px;
+    gap: 0px;
+    border-radius: 4px;
+  }
+
+  .grid-row {
+    gap: 0px;
+  }
+}
+
+/* Mobile landscape - optimize for horizontal view */
+@media (max-width: 768px) and (orientation: landscape) {
+  .time-display-grid {
+    padding: 10px;
+    gap: 1px;
+    border-radius: 8px;
+  }
+
+  .grid-row {
+    gap: 1px;
+  }
+}

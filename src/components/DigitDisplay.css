@@ -1,0 +1,11 @@
+.digit-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 8px;
+}
+
+.digit-row {
+  display: flex;
+  gap: 0;
+}

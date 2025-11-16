@@ -1,0 +1,139 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.settings-button {
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-button:hover {
+  background-color: #4a4a4a;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app-footer {
+  padding: 15px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  border-top: 1px solid #3a3a3a;
+}
+
+.app-footer a {
+  color: #4a9eff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.app-footer a:hover {
+  color: #6bb3ff;
+}
+
+/* Mobile portrait - rotate everything to landscape */
+@media (max-width: 768px) and (orientation: portrait) {
+  body {
+    overflow: hidden;
+  }
+
+  .app {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    max-height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+    overflow-y: auto;
+  }
+
+  .app-header {
+    padding: 3px 5px;
+    min-height: auto;
+    flex-shrink: 0;
+    border-bottom: 1px solid #3a3a3a;
+  }
+
+  .app-header h1 {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .settings-button {
+    padding: 2px 6px;
+    font-size: 9px;
+    gap: 2px;
+  }
+
+  .app-main {
+    padding: 0px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .app-footer {
+    padding: 2px 5px;
+    font-size: 7px;
+    flex-shrink: 0;
+    border-top: 1px solid #3a3a3a;
+  }
+}
+
+/* Mobile landscape - normal view */
+@media (max-width: 768px) and (orientation: landscape) {
+  .app-header {
+    padding: 10px 15px;
+  }
+
+  .app-header h1 {
+    font-size: 18px;
+  }
+
+  .settings-button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .app-main {
+    padding: 5px;
+  }
+
+  .app-footer {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
