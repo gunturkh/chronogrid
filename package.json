@@ -1,7 +1,8 @@
 {
-  "name": "analog-clock-display",
+  "name": "chronogrid",
   "private": true,
   "version": "0.0.0",
+  "description": "An artistic time display where 135 analog clocks work together to form digital digits, blending mathematical precision with visual artistry.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,6 +1,8 @@
-# Analog Clock Display
+# ChronoGrid
 
-A beautiful web application that displays the current time using a grid of analog clocks, where each clock's hands position themselves to form digital numbers. Inspired by physical clock installations that create "analog becomes digital" art.
+> Where 135 analog clocks become a digital display—time as interactive art.
+
+ChronoGrid is a web-based art installation that bridges analog and digital timekeeping. Built with React and TypeScript, it uses 135 individual analog clocks arranged in a grid, where each clock's hands are positioned at precise angles to form the shapes of digital numbers. As time flows, mathematical calculations transform into visual poetry—all clocks smoothly transition in a mesmerizing choreography, creating a display that's both functional and beautiful. It's a unique fusion of mechanical aesthetics, computational geometry, and digital information design.
 
 ## Features
 
