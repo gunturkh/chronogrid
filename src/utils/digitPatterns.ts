@@ -29,87 +29,87 @@ const digit6x3: Record<number, ClockHandPosition[][]> = {
     [V(), V(), V()],
     [V(), V(), V()],
     [V(), pos(0, 0), V()],
-    [pos(90,0), H(), pos(270,0)],
+    [pos(90, 0), H(), pos(270, 0)],
   ],
   // 1: Inverted T shape (wide base, narrow top)
   1: [
-    [pos(180,90), H(), pos(180,270)],  // Top - shifted right
-    [pos(0,90), pos(270,180), V()],  // Stem
+    [pos(180, 90), H(), pos(180, 270)],  // Top - shifted right
+    [pos(0, 90), pos(270, 180), V()],  // Stem
     [n(), V(), V()],
     [n(), V(), V()],
     [n(), V(), V()],  // Wide base
-    [n(), pos(0,90), pos(270,0)],  // Wide base
+    [n(), pos(0, 90), pos(270, 0)],  // Wide base
   ],
   // 2: S-like pattern with curves
   2: [
     [pos(180, 90), H(), pos(180, 270)],
-    [n(), pos(180, 180), V()],
-    [pos(0, 150), V(), pos(0, 210)],
-    [V(), pos(0, 0), n()],
-    [V(), H(), pos(270, 0)],
+    [pos(0, 90), pos(180, 270), V()],
+    [pos(90, 180), pos(0, 270), V()],
+    [V(), pos(90, 180), pos(0, 270)],
+    [V(), pos(0, 90), pos(180, 270)],
     [pos(0, 90), H(), pos(270, 0)],
   ],
   // 3: Right-aligned with curves
   3: [
     [pos(180, 90), H(), pos(180, 270)],
-    [pos(0,90), pos(270, 180), V()],
-    [pos(90,180), pos(0,270), V()],
-    [pos(0,90), pos(270, 180), V()],
-    [pos(180,90), pos(270, 0), V()],
+    [pos(0, 90), pos(270, 180), V()],
+    [pos(90, 180), pos(0, 270), V()],
+    [pos(0, 90), pos(270, 180), V()],
+    [pos(180, 90), pos(270, 0), V()],
     [pos(0, 90), H(), pos(270, 0)],
   ],
   // 4: Two verticals with bridge
   4: [
-    [pos(180, 90), n(), pos(180, 270)],
-    [V(), n(), V()],
-    [V(), pos(0, 150), pos(0, 210)],
+    [pos(180, 90), pos(180, 180), pos(180, 270)],
+    [V(), pos(180, 180), V()],
+    [V(), pos(0, 150), pos(0, 180)],
     [pos(0, 90), pos(270, 30), V()],
-    [n(), n(), V()],
+    [n(), pos(0, 180), V()],
     [n(), pos(0, 90), pos(270, 0)],
   ],
   // 5: Reverse S with curves
   5: [
     [pos(180, 90), H(), pos(180, 270)],
-    [V(), pos(0, 0), n()],
-    [V(), V(), pos(0, 210)],
-    [n(), pos(180, 30), V()],
-    [n(), pos(0, 0), V()],
+    [V(), pos(90, 180), pos(0, 270)],
+    [V(), pos(0, 90), pos(180, 270)],
+    [pos(0, 90), pos(180, 270), V()],
+    [pos(90, 180), pos(0, 270), V()],
     [pos(0, 90), H(), pos(270, 0)],
   ],
   // 6: Like 5 with bottom closed
   6: [
     [pos(180, 90), H(), pos(180, 270)],
-    [V(), pos(0, 0), n()],
-    [V(), V(), pos(0, 210)],
-    [V(), pos(180, 30), V()],
+    [V(), pos(180, 90), pos(0, 270)],
+    [V(), pos(0, 90), pos(180, 270)],
+    [V(), pos(180, 180), V()],
     [V(), pos(0, 0), V()],
     [pos(0, 90), H(), pos(270, 0)],
   ],
   // 7: Top bar with right vertical
   7: [
     [pos(180, 90), H(), pos(180, 270)],
-    [n(), pos(180, 180), V()],
-    [n(), n(), V()],
-    [n(), n(), V()],
-    [n(), n(), V()],
+    [V(), pos(210, 180), V()],
+    [pos(0, 45), V(), V()],
+    [n(), V(), V()],
+    [n(), V(), V()],
     [n(), pos(0, 90), pos(270, 0)],
   ],
   // 8: Like 0 but with middle horizontal creating "notches"
   8: [
-    [pos(180,90), H(), pos(180,270)],
-    [V(), pos(180,180), V()],
-    [pos(0,150), V(), pos(0,210)],  // Middle notch
-    [pos(180,30), V(), pos(180,330)],
-    [V(), pos(0,0), V()],
-    [pos(0,90), H(), pos(272,0)],
+    [pos(180, 90), H(), pos(180, 270)],
+    [V(), pos(180, 180), V()],
+    [pos(0, 150), pos(0, 0), pos(0, 210)],  // Middle notch
+    [pos(180, 30), pos(180, 180), pos(180, 330)],
+    [V(), pos(0, 0), V()],
+    [pos(0, 90), H(), pos(272, 0)],
   ],
   // 9: Like 8 but open bottom left
   9: [
     [pos(180, 90), H(), pos(180, 270)],
     [V(), pos(180, 180), V()],
-    [pos(0, 150), V(), pos(0, 210)],  // Middle notch
-    [n(), pos(180, 30), V()],
-    [n(), pos(0, 0), V()],
+    [V(), pos(0, 0), V()],  // Middle notch
+    [pos(0, 90), pos(180, 270), V()],
+    [pos(90, 180), pos(0, 270), V()],
     [pos(0, 90), H(), pos(270, 0)],
   ],
 };
@@ -175,3 +175,7 @@ function placeDigit(grid: GridPattern, startRow: number, startCol: number, digit
     }
   }
 }
+
+export const getDigitPattern = (digit: number): ClockHandPosition[][] => {
+  return digit6x3[digit] || digit6x3[0];
+};

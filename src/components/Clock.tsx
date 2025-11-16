@@ -18,7 +18,6 @@ const Clock: React.FC<ClockProps> = ({
   size = 60,
   clockFaceColor = '#e0e0e0',
   hourHandColor = '#333333',
-  minuteHandColor = '#666666',
   animationSpeed = 400,
   visualStyle = '2d',
 }) => {

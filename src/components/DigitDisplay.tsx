@@ -1,6 +1,7 @@
 import React from 'react';
 import Clock from './Clock';
 import { getDigitPattern } from '../utils/digitPatterns';
+import type { ClockHandPosition } from '../types';
 import './DigitDisplay.css';
 
 interface DigitDisplayProps {
@@ -26,9 +27,9 @@ const DigitDisplay: React.FC<DigitDisplayProps> = ({
 
   return (
     <div className="digit-display">
-      {pattern.map((row, rowIndex) => (
+      {pattern.map((row: ClockHandPosition[], rowIndex: number) => (
         <div key={rowIndex} className="digit-row">
-          {row.map((clockPosition, colIndex) => (
+          {row.map((clockPosition: ClockHandPosition, colIndex: number) => (
             <Clock
               key={`${rowIndex}-${colIndex}`}
               hourAngle={clockPosition.hourAngle}
